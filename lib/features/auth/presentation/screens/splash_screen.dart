@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:share_meal/app/theme/app_colors.dart';
 import 'package:share_meal/core/constants/assets_path.dart';
+import 'package:share_meal/core/utils/responsive_helper.dart';
 import 'package:share_meal/features/onboarding/presentation/screens/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,11 +30,24 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenSize = MediaQuery.of(context).size;
-    final logoSize = (screenSize.width * 0.30).clamp(90.0, 140.0);
-    final spacing = (screenSize.height * 0.03).clamp(16.0, 30.0);
-    final loaderSize = (screenSize.width * 0.09).clamp(28.0, 38.0);
-
+    final logoSize = ResponsiveHelper.responsiveValue(
+      context,
+      mobile: 90,
+      tablet: 120,
+      desktop: 140,
+    );
+    final spacing = ResponsiveHelper.responsiveValue(
+      context,
+      mobile: 16,
+      tablet: 24,
+      desktop: 30,
+    );
+    final loaderSize = ResponsiveHelper.responsiveValue(
+      context,
+      mobile: 28,
+      tablet: 32,
+      desktop: 38,
+    );
     return Scaffold(
       body: SafeArea(
         child: SizedBox(
@@ -57,7 +71,6 @@ class _SplashScreenState extends State<SplashScreen> {
                   strokeWidth: 3,
                 ),
               ),
-              const Spacer(),
             ],
           ),
         ),
