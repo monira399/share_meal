@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
@@ -64,22 +63,22 @@ class AppTextStyles {
     color: textSecondary,
   );
 
-  // Bangle - Hind Siliguri
-  static final TextStyle bangleHeading = GoogleFonts.hindSiliguri(
-    fontSize: 24,
-    fontWeight: FontWeight.w600,
-    color: AppColors.primaryColor,
-  );
-
-  static final TextStyle bangleBody = GoogleFonts.hindSiliguri(
-    fontSize: 14,
-    fontWeight: FontWeight.w400,
-    color: textPrimary,
-  );
-
-  static final TextStyle bangleButton = GoogleFonts.hindSiliguri(
-    fontSize: 15,
-    fontWeight: FontWeight.w600,
-    color: Colors.white,
-  );
+  // // Bangle - Hind Siliguri
+  // static final TextStyle bangleHeading = GoogleFonts.hindSiliguri(
+  //   fontSize: 24,
+  //   fontWeight: FontWeight.w600,
+  //   color: AppColors.primaryColor,
+  // );
+  //
+  // static final TextStyle bangleBody = GoogleFonts.hindSiliguri(
+  //   fontSize: 14,
+  //   fontWeight: FontWeight.w400,
+  //   color: textPrimary,
+  // );
+  //
+  // static final TextStyle bangleButton = GoogleFonts.hindSiliguri(
+  //   fontSize: 15,
+  //   fontWeight: FontWeight.w600,
+  //   color: Colors.white,
+  // );
 }
