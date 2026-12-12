@@ -11,6 +11,7 @@ import '../../features/donor/presentation/screens/donor_food_details_screen.dart
 import '../../features/donor/presentation/screens/donor_posts_screen.dart';
 import '../../features/donor/presentation/screens/donor_reservation_requests_screen.dart';
 import '../../features/donor/presentation/widgets/donor_bottom_nav_bar.dart';
+import '../../features/notifications/donor/notification/presentation/screens/notification_screen.dart';
 
 class AppRoutes {
   static Route<dynamic> routes(RouteSettings settings) {
@@ -57,6 +58,10 @@ class AppRoutes {
 
       case DonorReservationRequestsScreen.name:
         widget = const DonorReservationRequestsScreen();
+        break;
+
+      case NotificationScreen.name:
+        widget = const NotificationScreen();
         break;
 
       default:
