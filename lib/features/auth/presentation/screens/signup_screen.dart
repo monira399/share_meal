@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+
 import 'package:share_meal/features/auth/presentation/screens/login_screen.dart';
 
 import '../../../../app/theme/app_text_styles.dart';
@@ -6,6 +8,8 @@ import '../../../../core/constants/assets_path.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/custom_text_form_field.dart';
+import '../../../donor/presentation/widgets/donor_bottom_nav_bar.dart';
+import '../../../seeker/presentation/widget/seeker_bottom_nav_bar.dart';
 import '../widgets/login_prompt.dart';
 import '../widgets/role_selection.dart';
 
@@ -21,10 +25,11 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _passwordController =
+  TextEditingController();
 
   final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  TextEditingController();
 
   String? _selectedRole;
 
@@ -34,20 +39,36 @@ class _SignUpScreenState extends State<SignUpScreen> {
     _confirmPasswordController.dispose();
     super.dispose();
   }
+  void _handleRoleChanged(String role) {
+    final route = role == 'donor'
+        ? DonorBottomNavBar.name
+        : SeekerBottomNavBar.name;
 
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      route,
+          (route) => false,
+    );
+  }
   void _handleSignUp() {
+    FocusScope.of(context).unfocus();
+
     if (_formKey.currentState?.validate() != true) {
       return;
     }
 
     if (_selectedRole == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select your role')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select your role'),
+        ),
+      );
       return;
     }
 
-    // Signup functionality will be added later.
+    // Firebase Authentication and Firestore integration
+    // will be implemented here.
+
     // Selected role: _selectedRole
   }
 
@@ -118,9 +139,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                     // Role Selection
                     RoleSelection(
-                      onRoleChanged: (role) {
-                        _selectedRole = role;
-                      },
+                      onRoleChanged: _handleRoleChanged,
                     ),
 
                     SizedBox(height: sectionSpacing),
@@ -176,10 +195,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       prefixIcon: Icons.lock_outline,
                       obscureText: true,
                       textInputAction: TextInputAction.done,
-                      validator: (value) => Validators.confirmPassword(
-                        value,
-                        _passwordController.text,
-                      ),
+                      validator: (value) =>
+                          Validators.confirmPassword(
+                            value,
+                            _passwordController.text,
+                          ),
                     ),
 
                     SizedBox(height: sectionSpacing),
@@ -198,7 +218,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     // Login Prompt
                     LoginPrompt(
                       onTap: () {
-                        Navigator.pushNamed(context, LoginScreen.name);
+                        Navigator.pushNamed(
+                          context,
+                          LoginScreen.name,
+                        );
                       },
                     ),
                   ],

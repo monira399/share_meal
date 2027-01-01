@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/constants/assets_path.dart';
 import '../../../../core/utils/responsive_helper.dart';
@@ -7,7 +9,10 @@ import '../../../../core/utils/responsive_helper.dart';
 class RoleSelection extends StatefulWidget {
   final ValueChanged<String>? onRoleChanged;
 
-  const RoleSelection({super.key, this.onRoleChanged});
+  const RoleSelection({
+    super.key,
+    this.onRoleChanged,
+  });
 
   @override
   State<RoleSelection> createState() => _RoleSelectionState();
@@ -16,7 +21,7 @@ class RoleSelection extends StatefulWidget {
 class _RoleSelectionState extends State<RoleSelection> {
   String? _selectedRole;
 
-  void _selectRole(String role) {
+  void _handleRoleChanged(String role) {
     setState(() {
       _selectedRole = role;
     });
@@ -125,7 +130,7 @@ class _RoleSelectionState extends State<RoleSelection> {
 
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () => _selectRole(role),
+      onTap: () => _handleRoleChanged(role),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.all(cardPadding),
@@ -135,7 +140,9 @@ class _RoleSelectionState extends State<RoleSelection> {
               : AppColors.whiteColor,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primaryColor : AppColors.borderColor,
+            color: isSelected
+                ? AppColors.primaryColor
+                : AppColors.borderColor,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -189,8 +196,12 @@ class _RoleSelectionState extends State<RoleSelection> {
             SizedBox(width: contentSpacing / 2),
 
             Icon(
-              isSelected ? Icons.check_circle : Icons.circle_outlined,
-              color: isSelected ? AppColors.primaryColor : AppColors.greyColor,
+              isSelected
+                  ? Icons.check_circle
+                  : Icons.circle_outlined,
+              color: isSelected
+                  ? AppColors.primaryColor
+                  : AppColors.greyColor,
               size: ResponsiveHelper.responsiveValue(
                 context,
                 mobile: 22,

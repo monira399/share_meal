@@ -21,12 +21,7 @@ class DonorImpactScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-        title: const Text('My Impact', style: TextStyle(color: AppColors.highlightColor),),
-        backgroundColor: AppColors.backgroundColor,
-        foregroundColor: AppColors.primaryColor,
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text('My Impacts'), centerTitle: false),
       body: SafeArea(
         child: ResponsiveContent(
           maxWidth: 750,

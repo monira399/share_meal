@@ -18,6 +18,7 @@ class ResponsiveHelper {
     return screenWidth(context) < 600;
   }
 
+
   static bool isTablet(BuildContext context) {
     final width = screenWidth(context);
     return width >= 600 && width < 1024;

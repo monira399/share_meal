@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:share_meal/app/theme/app_colors.dart';
+
 import '../../../../shared/widgets/custom_app_bar.dart';
 import '../../data/models/reservation_request_model.dart';
 import 'donor_pickup_otp_screen.dart';
@@ -32,65 +33,48 @@ class _DonorReservationDetailsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      appBar: const CustomAppBar(
-        title: 'Requests Details',
-      ),
+      appBar: const CustomAppBar(title: 'Requests Details'),
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 750),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildStatusHeader(),
-                      const SizedBox(height: 22),
-
-                      _buildSectionTitle('Seeker Information'),
-                      const SizedBox(height: 12),
-                      _buildSeekerCard(),
-                      const SizedBox(height: 22),
-
-                      _buildSectionTitle('Food Information'),
-                      const SizedBox(height: 12),
-                      _buildFoodCard(),
-                      const SizedBox(height: 22),
-
-                      _buildSectionTitle('Pickup Information'),
-                      const SizedBox(height: 12),
-                      _buildPickupCard(),
-                      const SizedBox(height: 22),
-
-                      _buildSectionTitle('Message from Seeker'),
-                      const SizedBox(height: 12),
-                      _buildMessageCard(),
-                      const SizedBox(height: 28),
-
-                      if (currentStatus == 'Pending')
-                        _buildActionButtons(),
-
-                      if (currentStatus == 'Approved')
-                        _buildApprovedMessage(),
-
-                      if (currentStatus == 'Rejected')
-                        _buildRejectedMessage(),
-
-                      const SizedBox(height: 20),
-                    ],
-                  ),
-                ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 750),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildStatusHeader(),
+                  const SizedBox(height: 22),
+                  _buildSectionTitle('Seeker Information'),
+                  const SizedBox(height: 12),
+                  _buildSeekerCard(),
+                  const SizedBox(height: 22),
+                  _buildSectionTitle('Food Information'),
+                  const SizedBox(height: 12),
+                  _buildFoodCard(),
+                  const SizedBox(height: 22),
+                  _buildSectionTitle('Pickup Information'),
+                  const SizedBox(height: 12),
+                  _buildPickupCard(),
+                  const SizedBox(height: 22),
+                  _buildSectionTitle('Message from Seeker'),
+                  const SizedBox(height: 12),
+                  _buildMessageCard(),
+                  const SizedBox(height: 28),
+                  if (currentStatus == 'Pending') _buildActionButtons(),
+                  if (currentStatus == 'Approved') _buildApprovedMessage(),
+                  if (currentStatus == 'Rejected') _buildRejectedMessage(),
+                  if (currentStatus == 'Completed') _buildCompletedMessage(),
+                  const SizedBox(height: 20),
+                ],
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );
   }
 
-  // Status Header
   Widget _buildStatusHeader() {
     return Container(
       width: double.infinity,
@@ -130,7 +114,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Section Title
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
@@ -142,7 +125,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Seeker Card
   Widget _buildSeekerCard() {
     return _buildCard(
       child: Row(
@@ -184,7 +166,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Food Card
   Widget _buildFoodCard() {
     return _buildCard(
       child: Column(
@@ -228,7 +209,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Pickup Card
   Widget _buildPickupCard() {
     return _buildCard(
       child: Column(
@@ -249,7 +229,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Seeker Message
   Widget _buildMessageCard() {
     return _buildCard(
       child: Row(
@@ -276,7 +255,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Information Row
   Widget _buildInfoRow({
     required IconData icon,
     required String label,
@@ -317,7 +295,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Reusable Card
   Widget _buildCard({required Widget child}) {
     return Container(
       width: double.infinity,
@@ -340,43 +317,31 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Status Badge
   Widget _buildStatusBadge(String status) {
     late Color backgroundColor;
     late Color textColor;
 
     switch (status) {
       case 'Pending':
-        backgroundColor =
-            AppColors.highlightColor.withValues(alpha: 0.3);
+        backgroundColor = AppColors.highlightColor.withValues(alpha: 0.3);
         textColor = Colors.brown.shade700;
         break;
-
       case 'Approved':
-        backgroundColor = AppColors.surfaceColor;
-        textColor = AppColors.primaryColor;
-        break;
-
-      case 'Rejected':
-        backgroundColor = Colors.red.withValues(alpha: 0.08);
-        textColor = Colors.red.shade700;
-        break;
-
       case 'Completed':
         backgroundColor = AppColors.surfaceColor;
         textColor = AppColors.primaryColor;
         break;
-
+      case 'Rejected':
+        backgroundColor = Colors.red.withValues(alpha: 0.08);
+        textColor = Colors.red.shade700;
+        break;
       default:
         backgroundColor = Colors.grey.shade200;
         textColor = Colors.grey.shade700;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 7,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(20),
@@ -392,7 +357,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Approve & Reject Buttons
   Widget _buildActionButtons() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -426,9 +390,7 @@ class _DonorReservationDetailsScreenState
             label: const Text('Reject Request'),
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.red.shade700,
-              side: BorderSide(
-                color: Colors.red.shade300,
-              ),
+              side: BorderSide(color: Colors.red.shade300),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -443,7 +405,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Approve Confirmation
   Future<void> _approveRequest() async {
     final confirmed = await _showConfirmationDialog(
       title: 'Approve Request?',
@@ -459,12 +420,10 @@ class _DonorReservationDetailsScreenState
     }
   }
 
-  // Reject Confirmation
   Future<void> _rejectRequest() async {
     final confirmed = await _showConfirmationDialog(
       title: 'Reject Request?',
-      message:
-      'Are you sure you want to reject this reservation request?',
+      message: 'Are you sure you want to reject this reservation request?',
       confirmText: 'Reject',
       confirmColor: Colors.red,
       confirmTextColor: Colors.white,
@@ -475,7 +434,6 @@ class _DonorReservationDetailsScreenState
     }
   }
 
-  // Confirmation Dialog
   Future<bool> _showConfirmationDialog({
     required String title,
     required String message,
@@ -511,9 +469,7 @@ class _DonorReservationDetailsScreenState
               onPressed: () => Navigator.pop(dialogContext, false),
               child: Text(
                 'Go Back',
-                style: TextStyle(
-                  color: AppColors.primaryColor,
-                ),
+                style: TextStyle(color: AppColors.primaryColor),
               ),
             ),
             ElevatedButton(
@@ -533,8 +489,6 @@ class _DonorReservationDetailsScreenState
     return result ?? false;
   }
 
-  // Approved Message
-
   Widget _buildApprovedMessage() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -543,8 +497,7 @@ class _DonorReservationDetailsScreenState
           icon: Icons.check_circle_outline_rounded,
           title: 'Request Approved',
           message:
-          'This reservation has been approved. '
-              'Verify the pickup OTP after handing over the food.',
+          'This reservation has been approved. Verify the pickup OTP after handing over the food.',
           color: AppColors.primaryColor,
           backgroundColor: AppColors.surfaceColor,
         ),
@@ -562,9 +515,7 @@ class _DonorReservationDetailsScreenState
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              textStyle: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              textStyle: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         ),
@@ -575,7 +526,7 @@ class _DonorReservationDetailsScreenState
   Future<void> _openOtpVerification() async {
     final result = await Navigator.push<String>(
       context,
-      MaterialPageRoute(
+      MaterialPageRoute<String>(
         builder: (context) => DonorPickupOtpScreen(
           request: widget.request,
         ),
@@ -589,7 +540,6 @@ class _DonorReservationDetailsScreenState
     }
   }
 
-  // Rejected Message
   Widget _buildRejectedMessage() {
     return _buildStatusMessage(
       icon: Icons.cancel_outlined,
@@ -600,7 +550,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Completed Message
   Widget _buildCompletedMessage() {
     return _buildStatusMessage(
       icon: Icons.verified_outlined,
@@ -612,7 +561,6 @@ class _DonorReservationDetailsScreenState
     );
   }
 
-  // Status Message
   Widget _buildStatusMessage({
     required IconData icon,
     required String title,

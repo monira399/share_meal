@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:share_meal/app/theme/app_colors.dart';
 import 'package:share_meal/features/donor/presentation/widgets/app_snack_bar.dart';
 
+import '../../../../core/services/demo_request_repository.dart';
 import '../../../../shared/widgets/custom_app_bar.dart';
 import '../../data/models/reservation_request_model.dart';
 import 'donor_reservation_details_screen.dart';
@@ -21,52 +22,11 @@ class _DonorReservationRequestsScreenState
     extends State<DonorReservationRequestsScreen> {
   String selectedFilter = 'All';
 
-  final List<ReservationRequestModel> requests = [
-    ReservationRequestModel(
-      id: 'REQ001',
-      seekerName: 'Rahim Ahmed',
-      foodName: 'Rice & Vegetable Curry',
-      quantity: '2 portions',
-      requestDate: '07 Dec 2026',
-      pickupTime: 'Today, 2:00 PM - 4:00 PM',
-      location: 'Madhupur, Tangail',
-      note: 'I would like to collect this food for my family.',
-      status: 'Pending',
-    ),
-    ReservationRequestModel(
-      id: 'REQ002',
-      seekerName: 'Nusrat Jahan',
-      foodName: 'Homemade Chicken Curry',
-      quantity: '3 portions',
-      requestDate: '06 Dec 2026',
-      pickupTime: 'Today, 4:00 PM - 5:00 PM',
-      location: 'Madhupur, Tangail',
-      note: 'I need this food for my family.',
-      status: 'Approved',
-    ),
-    ReservationRequestModel(
-      id: 'REQ003',
-      seekerName: 'Karim Uddin',
-      foodName: 'Fresh Fruits',
-      quantity: '1 portion',
-      requestDate: '05 Dec 2026',
-      pickupTime: 'Yesterday, 3:00 PM',
-      location: 'Madhupur, Tangail',
-      note: 'I can collect the food at the available pickup time.',
-      status: 'Rejected',
-    ),
-    ReservationRequestModel(
-      id: 'REQ004',
-      seekerName: 'Sadia Islam',
-      foodName: 'Vegetable Khichuri',
-      quantity: '2 portions',
-      requestDate: '04 Dec 2026',
-      pickupTime: '04 Dec 2026, 2:00 PM',
-      location: 'Madhupur, Tangail',
-      note: 'Thank you for sharing this meal.',
-      status: 'Completed',
-    ),
-  ];
+  final DemoRequestRepository repository =
+      DemoRequestRepository.instance;
+
+  List<ReservationRequestModel> get requests =>
+      repository.getAllRequests();
 
   List<ReservationRequestModel> get filteredRequests {
     if (selectedFilter == 'All') {
@@ -80,34 +40,40 @@ class _DonorReservationRequestsScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: const CustomAppBar(
-        title: 'Reservation Requests',
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 750),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeader(),
-                  const SizedBox(height: 22),
-                  _buildFilters(),
-                  const SizedBox(height: 20),
-                  _buildRequestList(),
-                ],
+    return AnimatedBuilder(
+      animation: repository,
+      builder: (context, child) {
+        return Scaffold(
+          backgroundColor: AppColors.backgroundColor,
+          appBar: const CustomAppBar(
+            title: 'Reservation Requests',
+          ),
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: 750,
+                ),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeader(),
+                      const SizedBox(height: 22),
+                      _buildFilters(),
+                      const SizedBox(height: 20),
+                      _buildRequestList(),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
-
   // Header
   Widget _buildHeader() {
     final pendingCount = requests
@@ -173,6 +139,7 @@ class _DonorReservationRequestsScreenState
       'Approved',
       'Rejected',
       'Completed',
+      'Cancelled',
     ];
 
     return SingleChildScrollView(
@@ -253,7 +220,6 @@ class _DonorReservationRequestsScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Seeker Information
           Row(
             children: [
               CircleAvatar(
@@ -291,48 +257,60 @@ class _DonorReservationRequestsScreenState
               _buildStatusBadge(request.status),
             ],
           ),
-
           const SizedBox(height: 16),
           Divider(
             color: AppColors.borderColor.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 12),
-
-          // Food Information
           Text(
             request.foodName,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
               color: AppColors.primaryColor,
             ),
           ),
           const SizedBox(height: 12),
-
           _buildInfoRow(
             icon: Icons.restaurant_outlined,
             label: 'Requested Quantity',
             value: request.quantity,
           ),
           const SizedBox(height: 9),
-
           _buildInfoRow(
             icon: Icons.access_time_rounded,
             label: 'Pickup Time',
             value: request.pickupTime,
           ),
           const SizedBox(height: 9),
-
           _buildInfoRow(
             icon: Icons.location_on_outlined,
             label: 'Pickup Location',
             value: request.location,
           ),
-
           const SizedBox(height: 16),
 
-          // Actions
-          if (request.status == 'Rejected')
+          if (request.status == 'Pending')
+            Row(
+              children: [
+                Expanded(
+                  child: _buildActionButton(
+                    label: 'View Details',
+                    icon: Icons.visibility_outlined,
+                    onPressed: () => _showRequestDetails(request),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _buildActionButton(
+                    label: 'Cancel',
+                    icon: Icons.cancel_outlined,
+                    onPressed: () => _cancelRequest(request),
+                  ),
+                ),
+              ],
+            )
+          else if (request.status == 'Rejected')
             Row(
               children: [
                 Expanded(
@@ -363,6 +341,76 @@ class _DonorReservationRequestsScreenState
             ),
         ],
       ),
+    );
+  }
+  
+  Future<void> _cancelRequest(
+      ReservationRequestModel request,
+      ) async {
+    if (request.status != 'Pending') return;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.backgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text(
+            'Cancel Reservation?',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primaryColor,
+            ),
+          ),
+          content: const Text(
+            'Are you sure you want to cancel this reservation request?',
+            style: TextStyle(fontSize: 13, height: 1.5),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text(
+                'Keep Request',
+                style: TextStyle(color: AppColors.primaryColor),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.highlightColor,
+                foregroundColor: AppColors.primaryColor,
+                elevation: 0,
+              ),
+              child: const Text('Cancel Request'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    final updated = repository.updateRequestStatus(
+      requestId: request.id,
+      status: 'Cancelled',
+    );
+
+    if (!updated) {
+      AppSnackBar.show(
+        context,
+        message: 'Unable to cancel this request.',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    AppSnackBar.show(
+      context,
+      message: 'Request cancelled successfully.',
+      type: SnackBarType.success,
     );
   }
 
@@ -509,21 +557,31 @@ class _DonorReservationRequestsScreenState
       ReservationRequestModel request,
       String newStatus,
       ) {
-    if (!['Approved', 'Rejected', 'Completed'].contains(newStatus)) {
+    const allowedStatuses = [
+      'Approved',
+      'Rejected',
+      'Completed',
+    ];
+
+    if (!allowedStatuses.contains(newStatus)) return;
+
+    final updated = repository.updateRequestStatus(
+      requestId: request.id,
+      status: newStatus,
+    );
+
+    if (!updated || !mounted) {
+      if (mounted) {
+        AppSnackBar.show(
+          context,
+          message: 'Failed to update request status.',
+          type: SnackBarType.error,
+        );
+      }
       return;
     }
 
-    final index = requests.indexWhere(
-          (item) => item.id == request.id,
-    );
-
-    if (index == -1) return;
-
-    setState(() {
-      requests[index] = requests[index].copyWith(
-        status: newStatus,
-      );
-    });
+    setState(() {});
 
     AppSnackBar.show(
       context,
@@ -533,7 +591,6 @@ class _DonorReservationRequestsScreenState
           : SnackBarType.success,
     );
   }
-
   // Delete Rejected Request
   Future<void> _deleteRejectedRequest(
       ReservationRequestModel request,
@@ -594,13 +651,11 @@ class _DonorReservationRequestsScreenState
 
     if (confirmed != true || !mounted) return;
 
-    setState(() {
-      requests.removeWhere(
-            (item) =>
-        item.id == request.id &&
-            item.status == 'Rejected',
-      );
-    });
+    final deleted = repository.deleteRequest(request.id);
+
+    if (!deleted) return;
+
+    setState(() {});
 
     AppSnackBar.show(
       context,
