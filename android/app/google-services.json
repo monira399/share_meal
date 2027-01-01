@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "729244651596",
+    "project_id": "sharemeal-c6002",
+    "storage_bucket": "sharemeal-c6002.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729244651596:android:75c06ea68e6320e64764e9",
+        "android_client_info": {
+          "package_name": "com.example.share_meal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkwZqpEduFc0B_B0HByq6ztV0Yv5Z3nWw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
